@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Storyboard Animatic Studio</title>
+    <link rel="stylesheet" href="/assets/studio.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">ANIMATIC REVIEW ROOM</p>
+            <h1 id="project-title">Storyboard Animatic Studio</h1>
+          </div>
+        </div>
+        <div class="project-meta">
+          <span id="share-mode-label" class="meta-pill" hidden>只读审阅版</span>
+          <span id="format-label" class="meta-pill">—</span>
+          <span id="duration-label" class="meta-pill">—</span>
+          <span id="shot-count-label" class="meta-pill">—</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="shots-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SHOT TIMELINE</p>
+              <h2>镜头节奏</h2>
+            </div>
+            <button id="refresh-button" class="icon-button" title="刷新项目">↻</button>
+          </div>
+          <div id="rhythm-warning" class="rhythm-warning" hidden></div>
+          <ol id="shot-list" class="shot-list"></ol>
+        </aside>
+
+        <section class="viewer-panel">
+          <div class="viewer-header">
+            <div>
+              <p id="shot-kicker" class="eyebrow">SHOT 01</p>
+              <h2 id="shot-title">准备载入故事板</h2>
+            </div>
+            <div class="timecode" id="timecode">00:00.000 / 00:00.000</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div id="stage" class="stage" aria-label="分镜预览">
+              <div class="stage-grid" aria-hidden="true"></div>
+              <img id="current-frame" class="frame-image" alt="" />
+              <div class="safe-frame" aria-hidden="true"></div>
+              <div class="frame-label">
+                <span id="frame-camera">固定</span>
+                <span id="frame-duration">0.0s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="transport">
+            <button id="jump-back" class="transport-button" title="上一镜">←</button>
+            <button id="play-button" class="play-button" aria-label="播放">
+              <span id="play-icon">▶</span>
+            </button>
+            <button id="jump-forward" class="transport-button" title="下一镜">→</button>
+            <div class="scrub-wrap">
+              <input id="scrubber" class="scrubber" type="range" min="0" max="1" step="0.001" value="0" />
+              <div id="scrub-markers" class="scrub-markers" aria-hidden="true"></div>
+            </div>
+            <label class="volume-control">
+              <span aria-hidden="true">VOL</span>
+              <input id="master-volume" type="range" min="0" max="100" value="85" />
+            </label>
+          </div>
+
+          <section id="music-timeline" class="music-timeline" hidden aria-label="音乐入点时间线">
+            <div class="music-timeline-head">
+              <div class="music-timeline-title">
+                <span class="track-tag">BGM</span>
+                <strong id="music-timeline-title">当前音乐</strong>
+                <span class="music-timeline-help">拖动橙色选段，决定整首歌的哪一段进入视频</span>
+              </div>
+              <div id="music-timeline-readout" class="music-timeline-readout">入点 00:00.0</div>
+            </div>
+            <div id="music-source-track" class="music-source-track" tabindex="0" role="slider" aria-label="音乐入点">
+              <canvas id="music-source-waveform" class="music-source-waveform" aria-hidden="true"></canvas>
+              <div class="music-source-grid" aria-hidden="true"></div>
+              <div id="music-source-selection" class="music-source-selection">
+                <span class="music-selection-handle handle-left" aria-hidden="true"></span>
+                <span id="music-selection-label" class="music-selection-label">45s</span>
+                <span class="music-selection-handle handle-right" aria-hidden="true"></span>
+              </div>
+              <div id="music-source-playhead" class="music-source-playhead" aria-hidden="true"></div>
+            </div>
+            <div class="music-timeline-scale">
+              <span>00:00</span>
+              <span id="music-source-duration">整首音乐</span>
+            </div>
+          </section>
+
+          <div class="utility-row">
+            <p class="hint"><kbd>Space</kbd> 播放 / 暂停　<kbd>M</kbd> 切歌　<kbd>1</kbd>–<kbd>9</kbd> 选乐　拖动底部 BGM 选段调整入点</p>
+            <button id="toggle-debug" class="quiet-button">显示镜头信息</button>
+          </div>
+          <pre id="shot-debug" class="shot-debug" hidden></pre>
+        </section>
+
+        <aside class="audio-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">MUSIC AB</p>
+              <h2>备选音乐</h2>
+            </div>
+            <button id="upload-button" class="icon-button" title="添加音乐">＋</button>
+          </div>
+          <input id="music-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden />
+          <p class="panel-note">切换时保持当前镜头与播放位置，人声和音效不中断。</p>
+          <div id="music-list" class="music-list"></div>
+          <button id="silent-button" class="music-card silent-card" type="button">
+            <span class="music-number">0</span>
+            <span class="music-copy">
+              <strong>静音预览</strong>
+              <small>只检查画面节奏</small>
+            </span>
+          </button>
+
+          <div class="audio-layers">
+            <p class="eyebrow">FIXED LAYERS</p>
+            <div id="audio-layer-list" class="layer-list"></div>
+          </div>
+
+          <div class="export-block">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">DELIVERY</p>
+                <h2>导出视频</h2>
+              </div>
+            </div>
+            <div class="export-options">
+              <label>
+                <span>当前音乐</span>
+                <button id="export-current" class="primary-button" type="button">导出所选</button>
+              </label>
+              <label>
+                <span>全部候选</span>
+                <button id="export-all" class="secondary-button" type="button">批量导出</button>
+              </label>
+            </div>
+            <label class="toggle-line">
+              <input id="draft-render" type="checkbox" checked />
+              <span>草稿编码（更快）</span>
+            </label>
+            <div id="job-status" class="job-status" hidden>
+              <div class="job-copy">
+                <strong id="job-title">准备导出</strong>
+                <span id="job-message">—</span>
+              </div>
+              <div class="progress-track"><span id="job-progress"></span></div>
+              <div id="job-outputs" class="job-outputs"></div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script src="/assets/studio.js"></script>
+  </body>
+</html>
