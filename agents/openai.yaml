@@ -1,0 +1,7 @@
+interface:
+  display_name: "Storyboard Animatic Studio"
+  short_description: "Preview boards and compare music candidates"
+  brand_color: "#DF684C"
+  default_prompt: "Use $storyboard-animatic-studio to turn this storyboard into a timed animatic and compare alternate music tracks."
+policy:
+  allow_implicit_invocation: true
