@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Generated review and export artifacts
+animatic-share/
+animatic-share.zip
+renders/
+*.mp4
+*.mov
+*.webm
